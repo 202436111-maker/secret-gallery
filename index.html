@@ -1,10 +1,91 @@
 <!DOCTYPE html>
-<html>
-<body style="background:black;color:white;text-align:center;">
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>사진 확인</title>
 
-<h1>테스트 성공</h1>
+<style>
+.hidden {
+    display: none;
+}
 
-<img src="강수빈.png" width="300">
+img {
+    max-width: 300px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>전화번호 뒷자리를 입력하세요</h2>
+
+<input type="password" id="pw" placeholder="전화번호 뒷자리">
+<button onclick="checkPassword()">확인</button>
+
+<div id="result" class="hidden">
+    <h2 id="title"></h2>
+    <img id="photo" src="">
+</div>
+
+<script>
+const photoMap = {
+    "2514": "강수빈.png",
+    "4703": "고은.png",
+    "5296": "김도경.png",
+    "4272": "김서하.png",
+    "9701": "김시현.png",
+    "6791": "김어진.png",
+    "7873": "김연B.png",
+    "6871": "김연준.png",
+    "9986": "김우준.png",
+    "0609": "김윤아.png",
+    "0912": "김윤진.png",
+    "3908": "김이안.png",
+    "2481": "김태경.png",
+    "7716": "김하희.png",
+    "5061": "남서진.png",
+    "7357": "노지원.png",
+    "4345": "박재범.png",
+    "7198": "박재희.png",
+    "7782": "선윤희.png",
+    "2078": "오경택.png",
+    "3358": "오승현.png",
+    "1442": "유서현.png",
+    "4954": "윤시우.png",
+    "7422": "이강윤.png",
+    "3019": "이수빈.png",
+    "5679": "이예은.png",
+    "2827": "이지후.png",
+    "3208": "전건후.png",
+    "5155": "정지우.png",
+    "6735": "조서준.png",
+    "9137": "조연우.png",
+    "4815": "조윤아.png",
+    "3706": "황지성.png"
+};
+
+function checkPassword() {
+    const input = document.getElementById("pw").value;
+
+    const result = document.getElementById("result");
+    const title = document.getElementById("title");
+    const photo = document.getElementById("photo");
+
+    if (photoMap[input]) {
+        const filename = photoMap[input];
+        const studentName = filename.replace(".png", "");
+
+        title.innerText = studentName;
+        photo.src = filename;
+
+        result.classList.remove("hidden");
+    } else {
+        alert("전화번호 뒷자리가 일치하지 않습니다");
+        result.classList.add("hidden");
+    }
+}
+</script>
 
 </body>
 </html>
